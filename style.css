@@ -1,0 +1,1414 @@
+/* ==========================================================================
+   Epoch Voyages — style.css
+   Paleta extraída da logo: dourado, azul-tinta (quase preto) e branco.
+   Tipografia: Cormorant Garamond (títulos, clima clássico/romano)
+               + Inter (textos e interface).
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+/* --------------------------------------------------------------------------
+   1. Variáveis
+   -------------------------------------------------------------------------- */
+:root {
+  /* Cores da marca */
+  --ouro: #c48e3f;
+  --ouro-claro: #d9a85c;
+  --ouro-texto: #8f6320;      /* ouro escurecido, legível sobre fundo claro */
+  --tinta: #0a1020;           /* azul-tinta da logo */
+  --tinta-2: #151c30;
+
+  /* Neutros */
+  --fundo: #f4f5f7;
+  --superficie: #ffffff;
+  --texto: #1b2233;
+  --texto-suave: #5b6475;
+  --linha: #e2e5eb;
+
+  /* Tipografia */
+  --fonte-titulo: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Forma e sombra */
+  --raio: 10px;
+  --sombra-1: 0 1px 2px rgba(10, 16, 32, 0.06), 0 2px 8px rgba(10, 16, 32, 0.05);
+  --sombra-2: 0 10px 30px rgba(10, 16, 32, 0.14);
+
+  --largura-max: 1280px;
+  --transicao: 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;   /* faixas de largura total não geram rolagem lateral */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--tinta);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Estrutura principal da página
+   -------------------------------------------------------------------------- */
+.grid-container {
+  display: grid;
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 40px;
+}
+
+.item-grid {
+  min-width: 0;
+  text-align: left;
+}
+
+/* Áreas nomeadas: cabeçalho, descrição, e filtro + conteúdo lado a lado */
+.areas-nomeadas {
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "hero      hero"
+    "descricao descricao"
+    "filtro    conteudo"
+    "rodape    rodape";
+}
+
+.cabecalho { grid-area: cabecalho; }
+.descricao { grid-area: descricao; }
+.filtro    { grid-area: filtro; }
+.conteudo  { grid-area: conteudo; }
+.hero      { grid-area: hero; }
+.rodape    { grid-area: rodape; }
+
+/* --------------------------------------------------------------------------
+   5. Descrição (cartões de destaque)
+   -------------------------------------------------------------------------- */
+.subgrid-container2 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 380px;
+  gap: 20px;
+}
+
+.subitem-grid2 {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--superficie);
+  border-radius: var(--raio);
+  border-bottom: 3px solid transparent;
+  overflow: hidden;
+  box-shadow: var(--sombra-1);
+  transition: transform var(--transicao), box-shadow var(--transicao),
+              border-color var(--transicao);
+}
+
+.subitem-grid2:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-2);
+  border-bottom-color: var(--ouro);
+}
+
+.subitem-grid2 img {
+  width: 100%;
+  flex: 0 0 58%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.subitem-grid2 h3 {
+  margin: 20px 22px 8px;
+  font-size: 1.55rem;
+}
+
+.subitem-grid2 p {
+  margin: 0 22px 22px;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+/* --------------------------------------------------------------------------
+   6. Filtro (barra lateral)
+   -------------------------------------------------------------------------- */
+.filtro {
+  align-self: start;
+  position: sticky;
+  top: 100px;
+}
+
+.subgrid-container3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.subitem-grid3 {
+  padding: 24px;
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-top: 3px solid var(--ouro);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+/* Elementos de formulário (prontos para quando o filtro for criado) */
+.subitem-grid3 h3,
+.subitem-grid3 h4 {
+  margin-bottom: 14px;
+  font-size: 1.35rem;
+}
+
+.subitem-grid3 label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.subitem-grid3 select,
+.subitem-grid3 input[type="text"],
+.subitem-grid3 input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texto);
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.subitem-grid3 select:focus,
+.subitem-grid3 input:focus {
+  outline: none;
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 3px rgba(196, 142, 63, 0.25);
+}
+
+.subitem-grid3 input[type="range"] {
+  width: 100%;
+  accent-color: var(--ouro);
+}
+
+.subitem-grid3 button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--tinta);
+  background-color: var(--ouro);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color var(--transicao), transform var(--transicao);
+}
+
+.subitem-grid3 button:hover {
+  background-color: var(--ouro-claro);
+}
+
+.subitem-grid3 button:active {
+  transform: translateY(1px);
+}
+
+/* --------------------------------------------------------------------------
+   7. Conteúdo (cartões das viagens, gerados pelo database.js)
+   -------------------------------------------------------------------------- */
+.subgrid-container4 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 24px;
+}
+
+.subitem-grid4,
+.card-viagem {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--superficie);
+  border-radius: var(--raio);
+  border-bottom: 3px solid transparent;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--sombra-1);
+  transition: transform var(--transicao), box-shadow var(--transicao),
+              border-color var(--transicao);
+}
+
+.subitem-grid4:hover,
+.card-viagem:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-2);
+  border-bottom-color: var(--ouro);
+}
+
+.subitem-grid4 img,
+.card-viagem img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--linha);   /* aparece se a imagem não carregar */
+}
+
+.subitem-grid4 h3,
+.card-viagem h3 {
+  margin: 20px 22px 6px;
+  font-size: 1.6rem;
+}
+
+.subitem-grid4 p,
+.card-viagem p {
+  margin: 0 22px;
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+/* Último parágrafo = preço */
+.subitem-grid4 p:last-child,
+.card-viagem p:last-child {
+  margin: auto 22px 0;
+  padding: 16px 0 20px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ouro-texto);
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsivo
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .subgrid-container2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subgrid-container4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .grid-container {
+    padding: 0 16px;
+    gap: 28px;
+  }
+
+  .areas-nomeadas {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "cabecalho"
+      "hero"
+      "descricao"
+      "filtro"
+      "conteudo"
+      "rodape";
+  }
+
+  .filtro {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .subgrid-container2,
+  .subgrid-container4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subgrid-container2 {
+    grid-auto-rows: 360px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Acessibilidade: respeita quem prefere menos movimento
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .subitem-grid2:hover,
+  .subitem-grid4:hover,
+  .card-viagem:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   10. Filtro de viagens (continente, preço e duração)
+   ========================================================================== */
+.subitem-grid3 {
+  text-align: left;
+}
+
+.grupo-filtro {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.grupo-filtro legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+/* Checkboxes de continente */
+.subitem-grid3 .opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.subitem-grid3 .opcao input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ouro);
+  cursor: pointer;
+}
+
+/* Título do slider + valor atual */
+.linha-filtro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.linha-filtro label {
+  margin: 0;
+}
+
+.valor-filtro {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ouro-texto);
+  white-space: nowrap;
+}
+
+.contador-filtro {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* Botão secundário: limpar */
+.subitem-grid3 #limpar-filtros {
+  margin-top: 14px;
+  color: var(--tinta);
+  background-color: transparent;
+  border: 1px solid var(--ouro);
+}
+
+.subitem-grid3 #limpar-filtros:hover {
+  background-color: rgba(196, 142, 63, 0.12);
+}
+
+/* Mensagem quando nenhuma viagem atende ao filtro */
+.sem-resultados {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--texto-suave);
+  background-color: var(--superficie);
+  border: 1px dashed var(--linha);
+  border-radius: var(--raio);
+}
+
+/* ==========================================================================
+   11. Ajustes para os novos filtros e cartões
+   ========================================================================== */
+.dica-filtro {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* Linhas de informação do cartão (país, período, pessoas) */
+.subitem-grid4 p + p {
+  margin-top: 4px;
+}
+
+/* Com mais campos, o painel pode ficar maior que a tela: ele rola sozinho */
+.filtro {
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+@media (max-width: 860px) {
+  .filtro {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* ==========================================================================
+   12. Página da viagem (viagem.html)
+   ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
+.pagina-viagem {
+  gap: 32px;
+}
+
+.migalhas a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ouro-texto);
+  text-decoration: none;
+}
+
+.migalhas a:hover {
+  text-decoration: underline;
+}
+
+/* Foto + resumo lado a lado */
+.viagem-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.galeria-principal {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background-color: var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.galeria-miniaturas {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.miniatura {
+  width: 96px;
+  padding: 0;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--transicao), border-color var(--transicao);
+}
+
+.miniatura:hover,
+.miniatura.ativa {
+  opacity: 1;
+}
+
+.miniatura.ativa {
+  border-color: var(--ouro);
+}
+
+.miniatura img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Caixa de resumo */
+.viagem-resumo {
+  position: sticky;
+  top: 100px;
+  padding: 32px;
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-top: 3px solid var(--ouro);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.selo {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ouro-texto);
+  background-color: rgba(196, 142, 63, 0.14);
+  border-radius: 999px;
+}
+
+.viagem-resumo h1 {
+  margin: 14px 0 4px;
+  font-size: 2.4rem;
+}
+
+.viagem-local {
+  color: var(--texto-suave);
+}
+
+.fatos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+
+.fatos dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+}
+
+.fatos dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.viagem-preco {
+  margin-bottom: 20px;
+  font-family: var(--fonte-titulo);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--ouro-texto);
+}
+
+.viagem-preco small {
+  font-family: var(--fonte-texto);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.botao-principal {
+  display: inline-block;
+  width: 100%;
+  padding: 14px 20px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--tinta);
+  background-color: var(--ouro);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color var(--transicao);
+}
+
+.botao-principal:hover {
+  background-color: var(--ouro-claro);
+}
+
+/* Descrição e destaques */
+.viagem-texto {
+  max-width: 780px;
+}
+
+.viagem-texto h2,
+.viagem-parecidas h2 {
+  margin: 0 0 12px;
+  font-size: 1.9rem;
+}
+
+.viagem-texto p {
+  margin-bottom: 32px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--texto);
+}
+
+.lista-destaques {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-destaques li {
+  position: relative;
+  padding: 10px 0 10px 28px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.lista-destaques li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 19px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--ouro);
+  border-radius: 50%;
+}
+
+.viagem-parecidas {
+  margin-top: 16px;
+}
+
+.viagem-parecidas .subgrid-container4 {
+  margin-top: 20px;
+}
+
+@media (max-width: 860px) {
+  .viagem-topo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viagem-resumo {
+    position: static;
+    padding: 24px;
+  }
+
+  .viagem-resumo h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ==========================================================================
+   13. Correção: cabeçalho na página da viagem
+   A classe .cabecalho tem "grid-area: cabecalho", mas a página da viagem
+   não tem áreas nomeadas, então o cabeçalho ia para o fim da grade.
+   Aqui a página usa uma coluna simples e o cabeçalho volta ao topo.
+   ========================================================================== */
+.pagina-viagem {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+}
+
+.pagina-viagem .cabecalho {
+  grid-area: auto;
+}
+
+/* ==========================================================================
+   14. Login e cadastro (login.html) + área de perfil no cabeçalho
+   ========================================================================== */
+.pagina-login {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+}
+
+.pagina-login .cabecalho {
+  grid-area: auto;
+}
+
+.login-card {
+  max-width: 440px;
+  margin: 24px auto 0;
+  padding: 36px;
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-top: 3px solid var(--ouro);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-2);
+}
+
+.login-card h1 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.login-sub {
+  margin: 8px 0 24px;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Botão do Google */
+.botao-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--texto);
+  background-color: var(--superficie);
+  border: 1px solid #c9ceda;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color var(--transicao), box-shadow var(--transicao);
+}
+
+.botao-google:hover {
+  background-color: #f7f8fa;
+  box-shadow: var(--sombra-1);
+}
+
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.divisor::before,
+.divisor::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--linha);
+}
+
+/* Abas */
+.abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.aba {
+  padding: 10px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--texto-suave);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+
+.aba:hover {
+  color: var(--texto);
+}
+
+.aba.ativa {
+  color: var(--tinta);
+  border-bottom-color: var(--ouro);
+}
+
+/* Campos */
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--texto);
+  background-color: var(--superficie);
+  border: 1px solid #c9ceda;
+  border-radius: 6px;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 3px rgba(196, 142, 63, 0.25);
+}
+
+.campo small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.campo-senha {
+  position: relative;
+}
+
+.campo-senha input {
+  padding-right: 84px;
+}
+
+.ver-senha {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ouro-texto);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.link-simples {
+  margin: -4px 0 20px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--ouro-texto);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.link-simples:hover {
+  text-decoration: underline;
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Mensagens */
+.aviso {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+}
+
+.aviso-erro {
+  color: #8a1c1c;
+  background-color: #fdecec;
+  border: 1px solid #f3bcbc;
+}
+
+.aviso-ok {
+  color: #1d5c34;
+  background-color: #e8f6ee;
+  border: 1px solid #b5e0c6;
+}
+
+.sucesso {
+  text-align: center;
+}
+
+.sucesso h2 {
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+}
+
+.sucesso p {
+  margin-bottom: 24px;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 560px) {
+  .login-card {
+    padding: 24px 20px;
+  }
+}
+
+/* ==========================================================================
+   15. Cabeçalho, faixa de destaque (hero) e rodapé
+   Faixas de largura total: margem negativa + padding compensam a largura
+   do container, e o conteúdo interno continua alinhado com o resto da página.
+   ========================================================================== */
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 78px;
+  margin: 0 calc(50% - 50vw);
+  padding: 0 calc(50vw - 50%);
+  background-color: var(--tinta);
+  border-bottom: 2px solid var(--ouro);
+}
+
+.cab-interno {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 76px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ouro-claro);
+}
+
+.marca img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  object-position: 50% 55%;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 0 0 2px var(--ouro);
+}
+
+/* Menu principal */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.menu a {
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #e9ecf3;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+
+.menu a:hover {
+  color: var(--ouro-claro);
+}
+
+.menu a.ativo {
+  color: var(--ouro-claro);
+  border-bottom-color: var(--ouro);
+}
+
+/* Perfil: só o link muda de cor no hover, nunca a área toda */
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #e9ecf3;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.perfil a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+.perfil a:hover {
+  color: var(--ouro-claro);
+}
+
+.perfil i {
+  font-size: 1.25rem;
+  color: var(--ouro);
+}
+
+.saudacao {
+  color: #e9ecf3;
+}
+
+/* Botão do menu (celular) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background-color: var(--ouro-claro);
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+.menu-aberto .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-aberto .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu-aberto .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Faixa de destaque (hero) ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 600px;
+  margin: -40px calc(50% - 50vw) 0;          /* encosta no cabeçalho */
+  padding: 64px calc(50vw - 50%);
+  text-align: center;
+  /* camadas: película escura > hero.jpg > roma.jpg (reserva) > degradê */
+  background:
+    linear-gradient(180deg, rgba(10, 16, 32, 0.72) 0%, rgba(10, 16, 32, 0.86) 100%),
+    url("imagens/hero.jpg") center / cover no-repeat,
+    url("imagens/roma.jpg") center / cover no-repeat,
+    radial-gradient(circle at 50% 30%, #1d2742 0%, var(--tinta) 70%);
+  background-color: var(--tinta);
+}
+
+.hero-conteudo {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 780px;
+}
+
+.hero-logo {
+  width: clamp(250px, 40vw, 520px);
+  height: auto;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.5));
+}
+
+/* A frase de efeito: grande, em itálico, entre filetes dourados */
+.hero-frase {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  margin: 4px 0 0;
+  font-size: clamp(2.1rem, 5.2vw, 3.8rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #f6f2e9;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+}
+
+.hero-frase::before,
+.hero-frase::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  min-width: 24px;
+  background: linear-gradient(90deg, transparent, var(--ouro));
+}
+
+.hero-frase::after {
+  background: linear-gradient(270deg, transparent, var(--ouro));
+}
+
+.hero-sub {
+  max-width: 52ch;
+  font-size: 1.1rem;
+  color: #d3d9e6;
+}
+
+.hero .botao-principal {
+  width: auto;
+  margin-top: 8px;
+  padding: 14px 36px;
+}
+
+/* ---------- Cartões da descrição agora são links ---------- */
+a.subitem-grid2 {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  margin: 24px calc(50% - 50vw) 0;
+  padding: 56px calc(50vw - 50%) 0;
+  color: #b7bfd0;
+  background-color: var(--tinta);
+  border-top: 2px solid var(--ouro);
+}
+
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 1.2fr;
+  gap: 48px;
+  padding-bottom: 40px;
+}
+
+.rodape h4 {
+  margin-bottom: 16px;
+  font-family: var(--fonte-texto);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ouro-claro);
+}
+
+.rodape p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.rodape-marca .marca {
+  margin-bottom: 14px;
+}
+
+.rodape-frase {
+  margin-bottom: 8px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: #f6f2e9;
+}
+
+.rodape-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rodape-lista li {
+  margin-bottom: 16px;
+}
+
+.rodape-lista a {
+  display: block;
+  font-weight: 500;
+  color: #e9ecf3;
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+.rodape-lista a:hover {
+  color: var(--ouro-claro);
+}
+
+.rodape-lista span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: #8f98ad;
+}
+
+.rodape-base {
+  padding: 20px 0 24px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rodape-base p {
+  font-size: 0.82rem;
+  color: #8f98ad;
+}
+
+/* ---------- Páginas de coluna única: rodapé sempre no fim da tela ---------- */
+.pagina-viagem,
+.pagina-login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr auto;
+}
+
+.pagina-viagem .rodape,
+.pagina-login .rodape {
+  grid-area: auto;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+  .menu a {
+    padding: 8px 10px;
+  }
+
+  .rodape-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rodape-marca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .cab-interno {
+    gap: 12px;
+  }
+
+  .marca {
+    font-size: 1.35rem;
+  }
+
+  .marca img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .perfil {
+    margin-left: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* menu vira uma lista que abre abaixo do cabeçalho */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 8px 16px 16px;
+    background-color: var(--tinta);
+    border-bottom: 2px solid var(--ouro);
+    box-shadow: var(--sombra-2);
+  }
+
+  .menu-aberto .menu {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .menu a.ativo {
+    border-bottom-color: var(--ouro);
+  }
+
+  .hero {
+    min-height: 520px;
+    margin-top: -28px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .saudacao {
+    display: none;
+  }
+
+  .marca span {
+    display: none;
+  }
+
+  .rodape-grade {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-frase {
+    gap: 12px;
+  }
+}
+
+/* ==========================================================================
+   16. Correção: filtro lateral invadindo o rodapé
+   Um item de grade com position: sticky pode deslizar por TODO o container
+   da grade (inclusive sobre o rodapé). Agora quem gruda é o painel de
+   dentro, e a coluna do filtro (.filtro) continua do tamanho da linha,
+   então o painel para quando a lista de viagens termina.
+   ========================================================================== */
+.filtro {
+  align-self: stretch;
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.filtro .subgrid-container3 {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  padding: 2px 4px 6px;          /* espaço para a sombra do painel não ser cortada */
+  margin: -2px -4px -6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 860px) {
+  .filtro .subgrid-container3 {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
