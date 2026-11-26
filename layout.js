@@ -119,4 +119,11 @@
                 <p>&copy; ${new Date().getFullYear()} Epoch Voyages. Todos os direitos reservados.</p>
             </div>`;
     }
+
+    // ---------------------------------------------------------------
+    // Links de e-mail: <a data-mailto="Assunto"> usa o EMAIL_CONTATO
+    // ---------------------------------------------------------------
+    document.querySelectorAll("[data-mailto]").forEach(link => {
+        link.href = "mailto:" + EMAIL_CONTATO + "?subject=" + encodeURIComponent(link.dataset.mailto);
+    });
 })();

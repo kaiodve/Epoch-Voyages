@@ -1412,3 +1412,267 @@ a.subitem-grid2 {
     overflow: visible;
   }
 }
+
+/* ==========================================================================
+   17. Páginas internas (sobre, carreiras, relatos)
+   ========================================================================== */
+.pagina-interna {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 48px;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.pagina-interna .cabecalho,
+.pagina-interna .rodape {
+  grid-area: auto;
+}
+
+/* Faixa de título: mesma foto e película escura da página inicial */
+.faixa-titulo {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  margin: -48px calc(50% - 50vw) 0;
+  padding: 64px calc(50vw - 50%);
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(10, 16, 32, 0.78) 0%, rgba(10, 16, 32, 0.9) 100%),
+    url("imagens/hero.jpg") center / cover no-repeat,
+    url("imagens/roma.jpg") center / cover no-repeat,
+    radial-gradient(circle at 50% 30%, #1d2742 0%, var(--tinta) 70%);
+  background-color: var(--tinta);
+}
+
+.faixa-conteudo h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  color: #f6f2e9;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+}
+
+.faixa-conteudo h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 16px auto 0;
+  background-color: var(--ouro);
+}
+
+.faixa-conteudo p {
+  max-width: 56ch;
+  margin: 16px auto 0;
+  font-size: 1.1rem;
+  color: #d3d9e6;
+}
+
+/* Seções de conteúdo */
+.secao {
+  margin-bottom: 56px;
+}
+
+.secao h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.texto-largo {
+  max-width: 760px;
+}
+
+.texto-largo p {
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Cartões em grade */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.cartao {
+  padding: 28px;
+  background-color: var(--superficie);
+  border-top: 3px solid var(--ouro);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.cartao h3 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.cartao p {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+.numero {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--fonte-titulo);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ouro);
+}
+
+/* Faixa de chamada para ação */
+.faixa-cta {
+  margin-bottom: 8px;
+  padding: 48px 24px;
+  text-align: center;
+  background-color: var(--tinta);
+  border-bottom: 3px solid var(--ouro);
+  border-radius: var(--raio);
+}
+
+.faixa-cta h2 {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  color: #f6f2e9;
+}
+
+.faixa-cta p {
+  max-width: 52ch;
+  margin: 0 auto 24px;
+  color: #c3cadb;
+}
+
+.faixa-cta .botao-principal {
+  width: auto;
+  padding: 14px 36px;
+}
+
+/* Vagas */
+.vagas {
+  display: grid;
+  gap: 12px;
+}
+
+.vaga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-left: 3px solid var(--ouro);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.vaga h3 {
+  font-size: 1.4rem;
+}
+
+.vaga p {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.vaga .botao-principal {
+  width: auto;
+  padding: 10px 22px;
+  white-space: nowrap;
+}
+
+/* Relatos */
+.relatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.relato {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background-color: var(--superficie);
+  border-top: 3px solid var(--ouro);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.relato blockquote {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+
+.relato blockquote::before {
+  content: "\201C";
+  display: block;
+  height: 28px;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--ouro);
+}
+
+.relato-autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  font-weight: 600;
+  color: var(--ouro-claro);
+  background-color: var(--tinta);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ouro);
+}
+
+.relato-autor strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.relato-autor a {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ouro-texto);
+  text-decoration: none;
+}
+
+.relato-autor a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .pagina-interna {
+    gap: 36px;
+  }
+
+  .faixa-titulo {
+    min-height: 240px;
+    margin-top: -36px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .vaga {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .relatos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
