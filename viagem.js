@@ -1,8 +1,8 @@
 // ===============================================================
 // viagem.js — página única que serve para todas as viagens.
 // Lê o ?id= da URL (ex.: viagem.html?id=roma), procura a viagem
-// no database.js e monta a página.
-// (depende do database.js, que precisa ser carregado antes)
+// no database.js e monta a página (no idioma escolhido).
+// (depende do i18n.js e do database.js, carregados antes)
 // ===============================================================
 const raiz = document.querySelector("#viagem");
 const id = new URLSearchParams(window.location.search).get("id");
@@ -16,17 +16,18 @@ if (!viagem) {
 
 // ---------------------------------------------------------------
 function mostrarNaoEncontrada() {
-    document.title = "Viagem não encontrada | Epoch Voyages";
+    document.title = t("viagem.nao.aba");
     raiz.innerHTML = `
         <div class="sem-resultados">
-            <h2>Viagem não encontrada</h2>
-            <p>Não encontramos essa viagem. Veja o catálogo completo para escolher outra.</p>
-            <p><a class="botao-principal" href="index.html">Ver todas as viagens</a></p>
+            <h2>${t("viagem.nao.titulo")}</h2>
+            <p>${t("viagem.nao.texto")}</p>
+            <p><a class="botao-principal" href="index.html">${t("viagem.nao.botao")}</a></p>
         </div>`;
 }
 
 // ---------------------------------------------------------------
-function mostrarViagem(v) {
+function mostrarViagem(original) {
+    const v = traduzir(original);          // textos no idioma atual
     document.title = v.nome + " | Epoch Voyages";
 
     // Galeria: foto principal + roma-2.jpg, roma-3.jpg ...
@@ -42,7 +43,7 @@ function mostrarViagem(v) {
 
     raiz.innerHTML = `
         <nav class="migalhas">
-            <a href="index.html">&larr; Todas as viagens</a>
+            <a href="index.html">${t("viagem.voltar")}</a>
         </nav>
 
         <section class="viagem-topo">
@@ -52,32 +53,32 @@ function mostrarViagem(v) {
                 <div class="galeria-miniaturas" id="miniaturas">
                     ${fotos.map((foto, i) => `
                         <button type="button" class="miniatura${i === 0 ? " ativa" : ""}"
-                                data-foto="${foto}" aria-label="Ver foto ${i + 1}">
+                                data-foto="${foto}" aria-label="${t("viagem.foto", { n: i + 1 })}">
                             <img src="${foto}" alt="">
                         </button>`).join("")}
                 </div>
             </div>
 
             <aside class="viagem-resumo">
-                <span class="selo">${v.periodo}</span>
+                <span class="selo">${rotulo("periodo", v.periodo)}</span>
                 <h1>${v.nome}</h1>
-                <p class="viagem-local">${v.pais} · ${v.continente}</p>
+                <p class="viagem-local">${v.pais} · ${rotulo("continente", v.continente)}</p>
 
                 <dl class="fatos">
-                    <div><dt>Duração</dt><dd>${v.duracao} dias</dd></div>
-                    <div><dt>Grupo</dt><dd>${v.pessoasMin} a ${v.pessoasMax} pessoas</dd></div>
+                    <div><dt>${t("viagem.duracao")}</dt><dd>${t("card.dias", { n: v.duracao })}</dd></div>
+                    <div><dt>${t("viagem.grupo")}</dt><dd>${t("card.pessoas", { min: v.pessoasMin, max: v.pessoasMax })}</dd></div>
                 </dl>
 
-                <p class="viagem-preco">${formatarPreco(v.preco)} <small>por pessoa</small></p>
-                <button type="button" class="botao-principal">Quero reservar</button>
+                <p class="viagem-preco">${formatarPreco(v.preco)} <small>${t("viagem.por.pessoa")}</small></p>
+                <button type="button" class="botao-principal">${t("viagem.reservar")}</button>
             </aside>
         </section>
 
         <section class="viagem-texto">
-            <h2>Sobre a viagem</h2>
+            <h2>${t("viagem.sobre")}</h2>
             <p>${v.descricao}</p>
 
-            <h2>Destaques do roteiro</h2>
+            <h2>${t("viagem.destaques")}</h2>
             <ul class="lista-destaques">
                 ${v.destaques.map(item => `<li>${item}</li>`).join("")}
             </ul>
@@ -85,7 +86,7 @@ function mostrarViagem(v) {
 
         ${parecidas.length ? `
         <section class="viagem-parecidas">
-            <h2>Você também pode gostar</h2>
+            <h2>${t("viagem.parecidas")}</h2>
             <div class="subgrid-container4" id="parecidas">
                 ${parecidas.map(cartaoViagem).join("")}
             </div>

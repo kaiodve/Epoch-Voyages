@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://kit.fontawesome.com/0a54d37b9e.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
     <title>Epoch Voyages</title>
 </head>
 <body data-pagina="destinos">
@@ -15,8 +15,8 @@
             <div class="hero-conteudo">
                 <img class="hero-logo" src="imagens/logo-hero.png" alt="Epoch Voyages">
                 <h1 class="hero-frase">Journey through time</h1>
-                <p class="hero-sub">Viaje pelos séculos e conheça a história no lugar onde ela aconteceu.</p>
-                <a class="botao-principal" href="#catalogo">Explorar viagens</a>
+                <p class="hero-sub" data-i18n="hero.sub">Viaje pelos séculos e conheça a história no lugar onde ela aconteceu.</p>
+                <a class="botao-principal" href="#catalogo" data-i18n="hero.botao">Explorar viagens</a>
             </div>
         </section>
 
@@ -24,23 +24,23 @@
             <div class="subgrid-container2">
                 <a class="subitem-grid2" href="index.html#catalogo">
                     <img src="flashcard1.avif" alt="">
-                    <h3>Destinos extraordinários</h3>
-                    <p>Descubra lugares onde a história permanece viva.</p>
+                    <h3 data-i18n="nav.destinos.nome">Destinos extraordinários</h3>
+                    <p data-i18n="nav.destinos.resumo">Descubra lugares onde a história permanece viva.</p>
                 </a>
                 <a class="subitem-grid2" href="sobre.html">
                     <img src="flashcard2.jpg" alt="">
-                    <h3>Nossa essência</h3>
-                    <p>Conheça a história e os valores da Epoch Voyages.</p>
+                    <h3 data-i18n="nav.sobre.nome">Nossa essência</h3>
+                    <p data-i18n="nav.sobre.resumo">Conheça a história e os valores da Epoch Voyages.</p>
                 </a>
                 <a class="subitem-grid2" href="carreiras.html">
                     <img src="flashcard3.png" alt="">
-                    <h3>Faça parte da jornada</h3>
-                    <p>Construa sua carreira conosco.</p>
+                    <h3 data-i18n="nav.carreiras.nome">Faça parte da jornada</h3>
+                    <p data-i18n="nav.carreiras.resumo">Construa sua carreira conosco.</p>
                 </a>
                 <a class="subitem-grid2" href="relatos.html">
                     <img src="flashcard4.jpg" alt="">
-                    <h3>Relatos de viagem</h3>
-                    <p>Conheça as histórias de nossos viajantes.</p>
+                    <h3 data-i18n="nav.relatos.nome">Relatos de viagem</h3>
+                    <p data-i18n="nav.relatos.resumo">Conheça as histórias de nossos viajantes.</p>
                 </a>
             </div>
         </div>
@@ -48,34 +48,34 @@
         <div class="item-grid filtro" id="catalogo">
             <div class="subgrid-container3">
                 <div class="subitem-grid3" id="filtro-viagens">
-                    <h3>Filtrar viagens</h3>
+                    <h3 data-i18n="filtro.titulo">Filtrar viagens</h3>
 
                     <div class="grupo-filtro">
-                        <label for="filtro-ordem">Ordenar por</label>
+                        <label for="filtro-ordem" data-i18n="filtro.ordenar">Ordenar por</label>
                         <select id="filtro-ordem">
-                            <option value="padrao">Em destaque</option>
-                            <option value="preco-asc">Menor preço</option>
-                            <option value="preco-desc">Maior preço</option>
-                            <option value="duracao-asc">Menor duração</option>
-                            <option value="duracao-desc">Maior duração</option>
+                            <option value="padrao" data-i18n="ordem.padrao">Em destaque</option>
+                            <option value="preco-asc" data-i18n="ordem.preco-asc">Menor preço</option>
+                            <option value="preco-desc" data-i18n="ordem.preco-desc">Maior preço</option>
+                            <option value="duracao-asc" data-i18n="ordem.duracao-asc">Menor duração</option>
+                            <option value="duracao-desc" data-i18n="ordem.duracao-desc">Maior duração</option>
                         </select>
                     </div>
 
                     <fieldset class="grupo-filtro">
-                        <legend>Continente</legend>
+                        <legend data-i18n="filtro.continente">Continente</legend>
                         <!-- as opções são criadas pelo database.js -->
                         <div id="filtro-continentes"></div>
                     </fieldset>
 
                     <fieldset class="grupo-filtro">
-                        <legend>Período histórico</legend>
+                        <legend data-i18n="filtro.periodo">Período histórico</legend>
                         <!-- as opções são criadas pelo database.js -->
                         <div id="filtro-periodos"></div>
                     </fieldset>
 
                     <div class="grupo-filtro">
                         <div class="linha-filtro">
-                            <label for="filtro-preco">Preço máximo</label>
+                            <label for="filtro-preco" data-i18n="filtro.preco">Preço máximo</label>
                             <output id="saida-preco" for="filtro-preco" class="valor-filtro"></output>
                         </div>
                         <input type="range" id="filtro-preco" min="0" max="10000" step="100" value="10000">
@@ -83,21 +83,21 @@
 
                     <div class="grupo-filtro">
                         <div class="linha-filtro">
-                            <label for="filtro-duracao">Duração máxima</label>
+                            <label for="filtro-duracao" data-i18n="filtro.duracao">Duração máxima</label>
                             <output id="saida-duracao" for="filtro-duracao" class="valor-filtro"></output>
                         </div>
                         <input type="range" id="filtro-duracao" min="1" max="30" step="1" value="30">
                     </div>
 
                     <div class="grupo-filtro">
-                        <label for="filtro-pessoas">Número de pessoas</label>
-                        <input type="number" id="filtro-pessoas" min="1" step="1" placeholder="Qualquer">
-                        <p class="dica-filtro">Mostra só as viagens que aceitam esse tamanho de grupo.</p>
+                        <label for="filtro-pessoas" data-i18n="filtro.pessoas">Número de pessoas</label>
+                        <input type="number" id="filtro-pessoas" min="1" step="1" placeholder="Qualquer" data-i18n-attr="placeholder:filtro.pessoas.ph">
+                        <p class="dica-filtro" data-i18n="filtro.pessoas.dica">Mostra só as viagens que aceitam esse tamanho de grupo.</p>
                     </div>
 
                     <p class="contador-filtro" id="contador-viagens" aria-live="polite"></p>
 
-                    <button type="button" id="limpar-filtros">Limpar filtros</button>
+                    <button type="button" id="limpar-filtros" data-i18n="filtro.limpar">Limpar filtros</button>
                 </div>
             </div>
         </div>
@@ -109,6 +109,7 @@
         <footer class="item-grid rodape" id="site-rodape"></footer>
     </div>
 
+    <script src="i18n.js"></script>
     <script src="layout.js"></script>
     <script src="database.js"></script>
     <script src="filtro.js"></script>

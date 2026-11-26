@@ -21,7 +21,7 @@ const botaoLimpar = document.querySelector("#limpar-filtros");
 const ordemPeriodos = ["Antiguidade", "Idade Média", "Pré-colombiana", "Renascimento", "Moderna"];
 
 const continentes = [...new Set(viagens.map(v => v.continente))]
-    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+    .sort((a, b) => rotulo("continente", a).localeCompare(rotulo("continente", b), idioma));
 
 const periodos = [...new Set(viagens.map(v => v.periodo))]
     .sort((a, b) => {
@@ -35,10 +35,11 @@ const duracaoTeto = Math.max(...viagens.map(v => v.duracao));
 const pessoasTeto = Math.max(...viagens.map(v => v.pessoasMax));
 
 function criarOpcoes(valores, nome) {
+    // o valor guardado continua em português; só o texto na tela é traduzido
     return valores.map(valor => `
         <label class="opcao">
             <input type="checkbox" name="${nome}" value="${valor}">
-            ${valor}
+            ${rotulo(nome, valor)}
         </label>
     `).join("");
 }
@@ -58,10 +59,7 @@ campoPessoas.max = pessoasTeto;
 function renderizar(lista) {
     if (lista.length === 0) {
         container.innerHTML = `
-            <p class="sem-resultados">
-                Nenhuma viagem encontrada com esses filtros.
-                Tente ampliar o preço, a duração ou limpar os filtros.
-            </p>`;
+            <p class="sem-resultados">${t("sem.resultados")}</p>`;
         return;
     }
 
@@ -89,8 +87,8 @@ function aplicarFiltros() {
     const duracaoMaxima = Number(campoDuracao.value);
     const pessoas = campoPessoas.value === "" ? null : Number(campoPessoas.value);
 
-    saidaPreco.textContent = "até " + formatarPreco(precoMaximo);
-    saidaDuracao.textContent = "até " + duracaoMaxima + (duracaoMaxima === 1 ? " dia" : " dias");
+    saidaPreco.textContent = t("filtro.ate.preco", { valor: formatarPreco(precoMaximo) });
+    saidaDuracao.textContent = t(duracaoMaxima === 1 ? "filtro.ate.dia" : "filtro.ate.dias", { n: duracaoMaxima });
 
     // nenhuma opção marcada = não filtra por aquele critério
     const resultado = viagens.filter(viagem =>
@@ -105,8 +103,8 @@ function aplicarFiltros() {
     if (ordenar) resultado.sort(ordenar);
 
     contador.textContent = resultado.length === 1
-        ? "1 viagem encontrada"
-        : resultado.length + " viagens encontradas";
+        ? t("contador.um")
+        : t("contador.n", { n: resultado.length });
 
     renderizar(resultado);
 }

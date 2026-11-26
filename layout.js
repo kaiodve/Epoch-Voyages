@@ -1,7 +1,7 @@
 // ===============================================================
 // layout.js — cabeçalho e rodapé compartilhados por todas as páginas.
-// Para mudar um link, o texto do rodapé ou o e-mail de contato,
-// edite só este arquivo: todas as páginas se atualizam.
+// Para mudar um link ou o e-mail de contato, edite só este arquivo.
+// Os textos (em português e inglês) ficam no i18n.js.
 //
 // Cada página precisa ter:
 //   <header class="item-grid cabecalho" id="site-cabecalho"></header>
@@ -12,20 +12,11 @@
 (function () {
     const EMAIL_CONTATO = "contato@epochvoyages.com";   // troque pelo e-mail real
 
-    // Páginas do site. As três últimas ainda precisam ser criadas.
     const paginas = {
-        destinos:  { nome: "Destinos extraordinários", menu: "Destinos",
-                     href: "index.html#catalogo",
-                     resumo: "Descubra lugares onde a história permanece viva." },
-        sobre:     { nome: "Nossa essência", menu: "Nossa essência",
-                     href: "sobre.html",
-                     resumo: "Conheça a história e os valores da Epoch Voyages." },
-        carreiras: { nome: "Faça parte da jornada", menu: "Carreiras",
-                     href: "carreiras.html",
-                     resumo: "Construa sua carreira conosco." },
-        relatos:   { nome: "Relatos de viagem", menu: "Relatos",
-                     href: "relatos.html",
-                     resumo: "Conheça as histórias de nossos viajantes." }
+        destinos:  { href: "index.html#catalogo" },
+        sobre:     { href: "sobre.html" },
+        carreiras: { href: "carreiras.html" },
+        relatos:   { href: "relatos.html" }
     };
 
     const atual = document.body.dataset.pagina || "";
@@ -36,8 +27,13 @@
     const cabecalho = document.querySelector("#site-cabecalho");
     if (cabecalho) {
         const links = Object.entries(paginas).map(([chave, p]) =>
-            `<a href="${p.href}"${chave === atual ? ' class="ativo" aria-current="page"' : ""}>${p.menu}</a>`
+            `<a href="${p.href}"${chave === atual ? ' class="ativo" aria-current="page"' : ""}>${t("nav." + chave + ".menu")}</a>`
         ).join("");
+
+        const botaoIdioma = (codigo, sigla) => `
+            <button type="button" data-idioma="${codigo}" lang="${codigo}"
+                    class="${idioma === codigo ? "ativo" : ""}"
+                    aria-pressed="${idioma === codigo}" aria-label="${t("idioma." + codigo)}">${sigla}</button>`;
 
         cabecalho.innerHTML = `
             <div class="cab-interno">
@@ -46,26 +42,37 @@
                     <span>Epoch Voyages</span>
                 </a>
 
-                <nav class="menu" id="menu-principal" aria-label="Principal">
+                <nav class="menu" id="menu-principal" aria-label="${t("menu.principal")}">
                     ${links}
-                    <a href="#contato">Contato</a>
+                    <a href="#contato">${t("menu.contato")}</a>
                 </nav>
 
                 <div class="perfil" id="area-perfil">
-                    <a href="login.html">Entrar <i class="far fa-user-circle fa-lg"></i></a>
+                    <a href="login.html">${t("perfil.entrar")} <i class="far fa-user-circle fa-lg"></i></a>
+                </div>
+
+                <div class="idioma" role="group" aria-label="${t("idioma.rotulo")}">
+                    ${botaoIdioma("pt", "PT")}
+                    ${botaoIdioma("en", "EN")}
                 </div>
 
                 <button type="button" class="menu-toggle" id="menu-toggle"
-                        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                        aria-label="${t("menu.abrir")}" aria-expanded="false" aria-controls="menu-principal">
                     <span></span><span></span><span></span>
                 </button>
             </div>`;
 
+        // Troca de idioma
+        cabecalho.querySelectorAll("[data-idioma]").forEach(botao => {
+            botao.addEventListener("click", () => definirIdioma(botao.dataset.idioma));
+        });
+
+        // Menu do celular
         const botao = cabecalho.querySelector("#menu-toggle");
         const alternar = aberto => {
             cabecalho.classList.toggle("menu-aberto", aberto);
             botao.setAttribute("aria-expanded", aberto);
-            botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+            botao.setAttribute("aria-label", aberto ? t("menu.fechar") : t("menu.abrir"));
         };
 
         botao.addEventListener("click", () => alternar(!cabecalho.classList.contains("menu-aberto")));
@@ -78,10 +85,10 @@
     // ---------------------------------------------------------------
     const rodape = document.querySelector("#site-rodape");
     if (rodape) {
-        const explore = Object.values(paginas).map(p => `
+        const explore = Object.entries(paginas).map(([chave, p]) => `
             <li>
-                <a href="${p.href}">${p.nome}</a>
-                <span>${p.resumo}</span>
+                <a href="${p.href}">${t("nav." + chave + ".nome")}</a>
+                <span>${t("nav." + chave + ".resumo")}</span>
             </li>`).join("");
 
         rodape.innerHTML = `
@@ -92,38 +99,40 @@
                         <span>Epoch Voyages</span>
                     </a>
                     <p class="rodape-frase">Journey through time</p>
-                    <p>Viagens históricas para quem quer conhecer a história no lugar onde ela aconteceu.</p>
+                    <p>${t("rodape.sobre")}</p>
                 </div>
 
                 <div>
-                    <h4>Explore</h4>
+                    <h4>${t("rodape.explore")}</h4>
                     <ul class="rodape-lista">${explore}</ul>
                 </div>
 
                 <div id="contato">
-                    <h4>Atendimento</h4>
+                    <h4>${t("rodape.atendimento")}</h4>
                     <ul class="rodape-lista">
                         <li>
                             <a href="mailto:${EMAIL_CONTATO}">${EMAIL_CONTATO}</a>
-                            <span>Tire dúvidas e peça um roteiro personalizado.</span>
+                            <span>${t("rodape.email.desc")}</span>
                         </li>
                         <li>
-                            <a href="login.html">Entrar ou criar conta</a>
-                            <span>Acompanhe e reserve suas viagens.</span>
+                            <a href="login.html">${t("rodape.conta")}</a>
+                            <span>${t("rodape.conta.desc")}</span>
                         </li>
                     </ul>
                 </div>
             </div>
 
             <div class="rodape-base">
-                <p>&copy; ${new Date().getFullYear()} Epoch Voyages. Todos os direitos reservados.</p>
+                <p>&copy; ${new Date().getFullYear()} Epoch Voyages. ${t("rodape.direitos")}</p>
             </div>`;
     }
 
     // ---------------------------------------------------------------
-    // Links de e-mail: <a data-mailto="Assunto"> usa o EMAIL_CONTATO
+    // Links de e-mail: <a data-mailto-key="mail.vaga1"> usa o EMAIL_CONTATO
+    // e o assunto no idioma atual (data-mailto vale como reserva)
     // ---------------------------------------------------------------
-    document.querySelectorAll("[data-mailto]").forEach(link => {
-        link.href = "mailto:" + EMAIL_CONTATO + "?subject=" + encodeURIComponent(link.dataset.mailto);
+    document.querySelectorAll("[data-mailto], [data-mailto-key]").forEach(link => {
+        const assunto = link.dataset.mailtoKey ? t(link.dataset.mailtoKey) : link.dataset.mailto;
+        link.href = "mailto:" + EMAIL_CONTATO + "?subject=" + encodeURIComponent(assunto);
     });
 })();

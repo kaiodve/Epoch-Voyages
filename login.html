@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://kit.fontawesome.com/0a54d37b9e.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css?v=5">
-    <title>Entrar | Epoch Voyages</title>
+    <link rel="stylesheet" href="style.css?v=6">
+    <title data-i18n="login.aba">Entrar | Epoch Voyages</title>
 </head>
 <body data-pagina="login">
     <div class="grid-container pagina-login">
@@ -13,10 +13,10 @@
 
         <main class="item-grid">
             <div class="login-card">
-                <h1>Bem-vindo à Epoch Voyages</h1>
-                <p class="login-sub">Entre ou crie sua conta para reservar suas viagens.</p>
+                <h1 data-i18n="login.h1">Bem-vindo à Epoch Voyages</h1>
+                <p class="login-sub" data-i18n="login.sub">Entre ou crie sua conta para reservar suas viagens.</p>
 
-                <p class="aviso aviso-erro" id="aviso-config" hidden>
+                <p class="aviso aviso-erro" id="aviso-config" data-i18n-html="login.config" hidden>
                     O login ainda não foi configurado. Preencha o arquivo
                     <strong>firebase-config.js</strong> com os dados do seu projeto Firebase.
                 </p>
@@ -28,14 +28,14 @@
                         <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
                         <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
                     </svg>
-                    Continuar com o Google
+                    <span data-i18n="login.google">Continuar com o Google</span>
                 </button>
 
-                <div class="divisor"><span>ou use seu e-mail</span></div>
+                <div class="divisor"><span data-i18n="login.ou">ou use seu e-mail</span></div>
 
                 <div class="abas" role="tablist">
-                    <button type="button" role="tab" class="aba ativa" id="aba-entrar" aria-selected="true">Entrar</button>
-                    <button type="button" role="tab" class="aba" id="aba-criar" aria-selected="false">Criar conta</button>
+                    <button type="button" role="tab" class="aba ativa" id="aba-entrar" aria-selected="true" data-i18n="login.entrar">Entrar</button>
+                    <button type="button" role="tab" class="aba" id="aba-criar" aria-selected="false" data-i18n="login.criar">Criar conta</button>
                 </div>
 
                 <p class="aviso" id="aviso" role="alert" hidden></p>
@@ -43,52 +43,52 @@
                 <!-- Entrar -->
                 <form id="form-entrar" novalidate>
                     <div class="campo">
-                        <label for="entrar-email">E-mail</label>
+                        <label for="entrar-email" data-i18n="login.email">E-mail</label>
                         <input type="email" id="entrar-email" autocomplete="email" required>
                     </div>
                     <div class="campo">
-                        <label for="entrar-senha">Senha</label>
+                        <label for="entrar-senha" data-i18n="login.senha">Senha</label>
                         <div class="campo-senha">
                             <input type="password" id="entrar-senha" autocomplete="current-password" required>
-                            <button type="button" class="ver-senha" data-alvo="entrar-senha">Mostrar</button>
+                            <button type="button" class="ver-senha" data-alvo="entrar-senha" data-i18n="login.mostrar">Mostrar</button>
                         </div>
                     </div>
-                    <button type="button" class="link-simples" id="esqueci-senha">Esqueci minha senha</button>
-                    <button type="submit" class="botao-principal">Entrar</button>
+                    <button type="button" class="link-simples" id="esqueci-senha" data-i18n="login.esqueci">Esqueci minha senha</button>
+                    <button type="submit" class="botao-principal" data-i18n="login.entrar">Entrar</button>
                 </form>
 
                 <!-- Criar conta -->
                 <form id="form-criar" novalidate hidden>
                     <div class="campo">
-                        <label for="criar-nome">Nome</label>
+                        <label for="criar-nome" data-i18n="login.nome">Nome</label>
                         <input type="text" id="criar-nome" autocomplete="name" required>
                     </div>
                     <div class="campo">
-                        <label for="criar-email">E-mail</label>
+                        <label for="criar-email" data-i18n="login.email">E-mail</label>
                         <input type="email" id="criar-email" autocomplete="email" required>
                     </div>
                     <div class="campo">
-                        <label for="criar-senha">Senha</label>
+                        <label for="criar-senha" data-i18n="login.senha">Senha</label>
                         <div class="campo-senha">
                             <input type="password" id="criar-senha" autocomplete="new-password" minlength="8" required>
-                            <button type="button" class="ver-senha" data-alvo="criar-senha">Mostrar</button>
+                            <button type="button" class="ver-senha" data-alvo="criar-senha" data-i18n="login.mostrar">Mostrar</button>
                         </div>
-                        <small>Mínimo de 8 caracteres.</small>
+                        <small data-i18n="login.minimo">Mínimo de 8 caracteres.</small>
                     </div>
                     <div class="campo">
-                        <label for="criar-confirmar">Confirmar senha</label>
+                        <label for="criar-confirmar" data-i18n="login.confirmar">Confirmar senha</label>
                         <input type="password" id="criar-confirmar" autocomplete="new-password" required>
                     </div>
-                    <button type="submit" class="botao-principal">Criar conta</button>
+                    <button type="submit" class="botao-principal" data-i18n="login.criar">Criar conta</button>
                 </form>
 
                 <!-- Conta criada -->
                 <div id="sucesso" class="sucesso" hidden>
-                    <h2>Conta criada!</h2>
-                    <p>Enviamos um e-mail de confirmação para <strong id="sucesso-email"></strong>.
+                    <h2 data-i18n="login.sucesso.h">Conta criada!</h2>
+                    <p data-i18n-html="login.sucesso.texto">Enviamos um e-mail de confirmação para <strong id="sucesso-email"></strong>.
                        Abra a mensagem e clique no link para confirmar seu endereço.
                        Se não encontrar, olhe também a caixa de spam.</p>
-                    <a class="botao-principal" href="index.html">Explorar viagens</a>
+                    <a class="botao-principal" href="index.html" data-i18n="hero.botao">Explorar viagens</a>
                 </div>
             </div>
         </main>
@@ -96,6 +96,7 @@
         <footer class="item-grid rodape" id="site-rodape"></footer>
     </div>
 
+    <script src="i18n.js"></script>
     <script src="layout.js"></script>
     <script type="module" src="login.js"></script>
 </body>

@@ -43,21 +43,10 @@ function limparAviso() {
     aviso.hidden = true;
 }
 
-const erros = {
-    "auth/invalid-email": "Esse e-mail não parece válido.",
-    "auth/invalid-credential": "E-mail ou senha incorretos.",
-    "auth/wrong-password": "E-mail ou senha incorretos.",
-    "auth/user-not-found": "E-mail ou senha incorretos.",
-    "auth/email-already-in-use": "Já existe uma conta com esse e-mail. Tente entrar.",
-    "auth/weak-password": "Escolha uma senha mais forte (mínimo de 8 caracteres).",
-    "auth/too-many-requests": "Muitas tentativas. Aguarde alguns minutos e tente de novo.",
-    "auth/network-request-failed": "Sem conexão com a internet. Verifique e tente de novo.",
-    "auth/user-disabled": "Essa conta foi desativada.",
-    "auth/unauthorized-domain": "Este endereço não está autorizado no Firebase. Abra o site por http://localhost (veja as instruções)."
-};
-
 function mensagemDeErro(erro) {
-    return erros[erro.code] || "Algo deu errado. Tente novamente.";
+    const chave = "erro." + String(erro.code || "").replace("auth/", "");
+    const texto = t(chave);
+    return texto === chave ? t("erro.generico") : texto;
 }
 
 // Desliga os botões enquanto espera a resposta
@@ -88,7 +77,7 @@ document.querySelectorAll(".ver-senha").forEach(botao => {
         const campo = document.getElementById(botao.dataset.alvo);
         const mostrar = campo.type === "password";
         campo.type = mostrar ? "text" : "password";
-        botao.textContent = mostrar ? "Ocultar" : "Mostrar";
+        botao.textContent = mostrar ? t("login.ocultar") : t("login.mostrar");
     });
 });
 
@@ -101,7 +90,7 @@ formEntrar.addEventListener("submit", async evento => {
 
     const email = document.querySelector("#entrar-email").value.trim();
     const senha = document.querySelector("#entrar-senha").value;
-    if (!email || !senha) return mostrarAviso("Preencha o e-mail e a senha.");
+    if (!email || !senha) return mostrarAviso(t("login.preencha.duas"));
 
     ocupado(true);
     try {
@@ -125,9 +114,9 @@ formCriar.addEventListener("submit", async evento => {
     const senha = document.querySelector("#criar-senha").value;
     const confirmar = document.querySelector("#criar-confirmar").value;
 
-    if (!nome || !email || !senha) return mostrarAviso("Preencha todos os campos.");
-    if (senha.length < 8) return mostrarAviso("A senha precisa ter pelo menos 8 caracteres.");
-    if (senha !== confirmar) return mostrarAviso("As senhas não são iguais.");
+    if (!nome || !email || !senha) return mostrarAviso(t("login.preencha.todos"));
+    if (senha.length < 8) return mostrarAviso(t("login.senha.curta"));
+    if (senha !== confirmar) return mostrarAviso(t("login.senha.diferente"));
 
     ocupado(true);
     try {
@@ -176,7 +165,7 @@ botaoGoogle.addEventListener("click", async () => {
 document.querySelector("#esqueci-senha").addEventListener("click", async () => {
     limparAviso();
     const email = document.querySelector("#entrar-email").value.trim();
-    if (!email) return mostrarAviso("Digite seu e-mail no campo acima e clique de novo em \"Esqueci minha senha\".");
+    if (!email) return mostrarAviso(t("login.reset.vazio"));
 
     ocupado(true);
     try {
@@ -188,6 +177,6 @@ document.querySelector("#esqueci-senha").addEventListener("click", async () => {
             return ocupado(false);
         }
     }
-    mostrarAviso("Se existir uma conta com esse e-mail, enviamos um link para criar uma nova senha.", "ok");
+    mostrarAviso(t("login.reset.ok"), "ok");
     ocupado(false);
 });

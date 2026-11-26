@@ -281,7 +281,8 @@ const viagens = [
 // ---------------------------------------------------------------
 // Funções usadas por mais de uma página
 // ---------------------------------------------------------------
-const formatarPreco = valor => "R$ " + Number(valor).toLocaleString("pt-BR");
+const formatarPreco = valor =>
+    "R$ " + Number(valor).toLocaleString(idioma === "en" ? "en-US" : "pt-BR");
 
 // Endereço da página de uma viagem (a mesma página para todas)
 const linkDaViagem = viagem => "viagem.html?id=" + encodeURIComponent(viagem.id);
@@ -307,14 +308,186 @@ function ativarImagemPadrao(raiz) {
     });
 }
 
+// Devolve a viagem com nome, país, descrição e destaques no idioma atual.
+// (os textos em inglês ficam em traducoesViagens, no fim deste arquivo)
+function traduzir(viagem) {
+    const extra = traducoesViagens[idioma] && traducoesViagens[idioma][viagem.id];
+    return Object.assign({}, viagem, extra || {});
+}
+
 // Cartão de uma viagem (usado na lista e em "Você também pode gostar")
 function cartaoViagem(viagem) {
+    const v = traduzir(viagem);
     return `
         <a href="${linkDaViagem(viagem)}" class="subitem-grid4">
-            <img src="${viagem.imagem}" alt="${viagem.nome}" loading="lazy">
-            <h3>${viagem.nome}</h3>
-            <p>${viagem.pais} · ${viagem.duracao} dias</p>
-            <p>${viagem.periodo} · ${viagem.pessoasMin} a ${viagem.pessoasMax} pessoas</p>
-            <p>${formatarPreco(viagem.preco)}</p>
+            <img src="${v.imagem}" alt="${v.nome}" loading="lazy">
+            <h3>${v.nome}</h3>
+            <p>${v.pais} · ${t("card.dias", { n: v.duracao })}</p>
+            <p>${rotulo("periodo", v.periodo)} · ${t("card.pessoas", { min: v.pessoasMin, max: v.pessoasMax })}</p>
+            <p>${formatarPreco(v.preco)}</p>
         </a>`;
 }
+
+// ---------------------------------------------------------------
+// Textos das viagens em inglês.
+// Ao adicionar uma viagem, copie um bloco e traduza. Se faltar a
+// tradução, o site mostra o texto em português.
+// ---------------------------------------------------------------
+const traducoesViagens = {
+    en: {
+        "roma": {
+            nome: "Historic Rome",
+            pais: "Italy",
+            descricao: "Walk the streets that once ruled the ancient world. Over seven days you will explore the monuments of the Roman Empire with specialist guides, understanding how a small village grew into the capital of the known world.",
+            destaques: [
+                "Colosseum and Roman Forum with a historian guide",
+                "Pantheon, Piazza Navona and the Vatican Museums",
+                "A walk along the ancient Appian Way",
+                "Dinner with recipes inspired by Roman cuisine"
+            ]
+        },
+        "egito": {
+            nome: "Mysteries of Egypt",
+            pais: "Egypt",
+            descricao: "Ten days among pyramids, temples and the tombs of the pharaohs. From the Giza plateau to the Valley of the Kings, the trip follows more than three thousand years of one of history's most fascinating civilizations.",
+            destaques: [
+                "Pyramids of Giza and the Sphinx",
+                "Karnak and Luxor temples",
+                "Valley of the Kings and Valley of the Queens",
+                "Cruise on the Nile"
+            ]
+        },
+        "japao": {
+            nome: "Imperial Japan",
+            pais: "Japan",
+            descricao: "Twelve days through the Japan of shoguns and emperors. Temples, castles and gardens reveal how tradition and modernity coexist in one of the world's richest countries in history.",
+            destaques: [
+                "Kyoto: temples, shrines and the Gion district",
+                "Himeji Castle, a World Heritage Site",
+                "Tea ceremony with a traditional master",
+                "Tokyo of the Edo and Meiji periods"
+            ]
+        },
+        "grecia": {
+            nome: "Classical Greece",
+            pais: "Greece",
+            descricao: "Discover the cradle of democracy, philosophy and theater. The trip visits Athens, Delphi and Olympia, the places where the ideas that shaped the West were born.",
+            destaques: [
+                "Acropolis and the Parthenon, in Athens",
+                "Oracle of Delphi",
+                "Archaeological site of Olympia, birthplace of the Games",
+                "Theatre of Epidaurus and its acoustics"
+            ]
+        },
+        "escocia": {
+            nome: "Castles of Scotland",
+            pais: "Scotland",
+            descricao: "Fortresses on hilltops, mist-covered lochs and centuries of clans and battles. Nine days to experience medieval Scotland among castles and Highland landscapes.",
+            destaques: [
+                "Edinburgh Castle and the Royal Mile",
+                "Stirling Castle and the Bannockburn battlefield",
+                "Eilean Donan Castle, on the loch",
+                "Scenic drive through the Highlands"
+            ]
+        },
+        "santiago": {
+            nome: "Camino de Santiago",
+            pais: "Spain",
+            descricao: "Follow in the footsteps of medieval pilgrims on selected stretches of Europe's most famous route. An outdoor itinerary at a human pace, worth as much for its history as for the journey itself.",
+            destaques: [
+                "Selected stretches of the French Way",
+                "Stays in historic inns and hostels",
+                "Luggage transfer between stages",
+                "Arrival at the Cathedral of Santiago de Compostela"
+            ]
+        },
+        "renascimento": {
+            nome: "Italian Renaissance",
+            pais: "Italy",
+            descricao: "From Florence to Venice, discover the city-state of the Medici and the great masters of art. Eight days to see up close the cultural revolution that changed the way we see the world.",
+            destaques: [
+                "Uffizi Gallery and the Florence Cathedral",
+                "Workshops and studios of Renaissance art",
+                "Venice: Doge's Palace and St Mark's Basilica",
+                "Gondola ride along the canals"
+            ]
+        },
+        "petra": {
+            nome: "Petra and the Nabataean Kingdom",
+            pais: "Jordan",
+            descricao: "The city carved into rose-colored rock, capital of a kingdom of desert traders. The trip combines Petra with the Wadi Rum valley and the Roman ruins of Jerash.",
+            destaques: [
+                "Petra: the Siq, the Treasury and the Monastery",
+                "A night under the stars in Wadi Rum",
+                "Roman ruins of Jerash",
+                "Floating in the Dead Sea"
+            ]
+        },
+        "angkor": {
+            nome: "Angkor, the Khmer Empire",
+            pais: "Cambodia",
+            descricao: "Giant temples swallowed by the jungle, at the heart of one of Southeast Asia's greatest empires. Ten days among Angkor Wat, Bayon and Ta Prohm, with time to meet today's Khmer culture.",
+            destaques: [
+                "Sunrise at Angkor Wat",
+                "The stone faces of Bayon temple",
+                "Ta Prohm and its giant roots",
+                "Siem Reap and Khmer cuisine"
+            ]
+        },
+        "china": {
+            nome: "Imperial China",
+            pais: "China",
+            descricao: "Fourteen days through the palaces, walls and capitals of ancient dynasties. A complete itinerary to understand the power of the emperors and the long history of China.",
+            destaques: [
+                "Forbidden City and Tiananmen Square",
+                "The Great Wall of China",
+                "Terracotta Army, in Xi'an",
+                "Summer Palace and the imperial gardens"
+            ]
+        },
+        "marrocos": {
+            nome: "Morocco of the Sultans",
+            pais: "Morocco",
+            descricao: "Imperial cities, labyrinthine medinas and mud-brick fortresses in the desert. Eight days to explore the kingdoms and dynasties that made Morocco a crossroads between Africa, Europe and the Arab world.",
+            destaques: [
+                "Fez medina, the oldest in the country",
+                "Marrakech: palaces, gardens and Jemaa el-Fnaa square",
+                "Aït Benhaddou kasbah",
+                "Meknes and the Roman ruins of Volubilis"
+            ]
+        },
+        "machupicchu": {
+            nome: "Machu Picchu and the Inca Empire",
+            pais: "Peru",
+            descricao: "From the Inca capital, Cusco, to the lost city among the clouds. Nine days through the Sacred Valley and Machu Picchu, with gradual acclimatization to the altitude.",
+            destaques: [
+                "Cusco and the Sacsayhuamán fortress",
+                "Sacred Valley: Ollantaytambo and Pisac",
+                "Guided visit to Machu Picchu",
+                "Scenic train ride through the Andes"
+            ]
+        },
+        "brasil-colonial": {
+            nome: "Colonial Brazil",
+            pais: "Brazil",
+            descricao: "Five days through the gold-cycle towns of Minas Gerais. Baroque churches, mansions and cobblestone slopes tell the story of colonial Brazil without leaving the country.",
+            destaques: [
+                "Historic center of Ouro Preto",
+                "Baroque churches and works by Aleijadinho",
+                "Mariana and Tiradentes",
+                "Historic gold mine with a guided visit"
+            ]
+        },
+        "maias": {
+            nome: "Mayans of Mexico",
+            pais: "Mexico",
+            descricao: "Pyramids, observatories and cities of a civilization that mastered astronomy and writing. Seven days across the Yucatán Peninsula, with cenotes to cool off between visits.",
+            destaques: [
+                "Chichén Itzá and the Pyramid of Kukulcán",
+                "Tulum, the Mayan city by the sea",
+                "Uxmal and the Puuc Route",
+                "A dive in a sacred cenote"
+            ]
+        }
+    }
+};

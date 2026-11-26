@@ -1676,3 +1676,52 @@ a.subitem-grid2 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   18. Seletor de idioma (PT | EN) no cabeçalho
+   ========================================================================== */
+.idioma {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.idioma button {
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #c3cadb;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color var(--transicao), background-color var(--transicao), border-color var(--transicao);
+}
+
+.idioma button:hover {
+  color: var(--ouro-claro);
+}
+
+.idioma button.ativo {
+  color: var(--tinta);
+  background-color: var(--ouro);
+  border-color: var(--ouro);
+  cursor: default;
+}
+
+@media (max-width: 860px) {
+  .idioma {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .idioma button {
+    padding: 6px 8px;
+  }
+}

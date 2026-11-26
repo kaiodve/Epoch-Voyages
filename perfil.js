@@ -22,7 +22,7 @@ onAuthStateChanged(auth, usuario => {
     if (!usuario) {
         const entrar = document.createElement("a");
         entrar.href = "login.html";
-        entrar.append("Entrar ", icone());
+        entrar.append(t("perfil.entrar") + " ", icone());
         area.append(entrar);
         return;
     }
@@ -31,11 +31,11 @@ onAuthStateChanged(auth, usuario => {
     const nome = (usuario.displayName || usuario.email.split("@")[0]).split(" ")[0];
     const saudacao = document.createElement("span");
     saudacao.className = "saudacao";
-    saudacao.textContent = "Olá, " + nome;
+    saudacao.textContent = t("perfil.ola", { nome });
 
     const sair = document.createElement("a");
     sair.href = "#";
-    sair.textContent = "Sair";
+    sair.textContent = t("perfil.sair");
     sair.addEventListener("click", async evento => {
         evento.preventDefault();
         await signOut(auth);
