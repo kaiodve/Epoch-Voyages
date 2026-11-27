@@ -14,13 +14,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
-    apiKey: "COLE_AQUI",
-    authDomain: "COLE_AQUI.firebaseapp.com",
-    projectId: "COLE_AQUI",
-    appId: "COLE_AQUI"
+    apiKey: "AIzaSyDrAheH8LqpiD9bYnfN2i1nBmVjQd5yQAs",
+    authDomain: "epochvoyages.firebaseapp.com",
+    projectId: "epochvoyages",
+    appId: "1:596609378107:web:8a57d6c216f68d8910791e"
 };
 
-export const configurado = !firebaseConfig.apiKey.startsWith("COLE");
+export const configurado = !firebaseConfig.apiKey.startsWith("firebaseConfig");
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
